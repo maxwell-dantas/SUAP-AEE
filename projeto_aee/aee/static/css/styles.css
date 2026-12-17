@@ -105,6 +105,22 @@ a {
     text-decoration: none;
 }
 
+.nav-logout {
+    display: flex;
+    margin: 0;
+}
+
+.nav-logout__button {
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+}
+
+.nav-logout__button:hover {
+    color: var(--ink);
+}
+
 .nav-link--active {
     color: var(--ink);
 }
@@ -383,6 +399,7 @@ select:focus-visible {
 
 input[type="search"],
 input[type="text"],
+input[type="password"],
 input[type="date"],
 select,
 textarea {
@@ -788,6 +805,40 @@ tbody tr:hover {
 
 .form-card {
     padding: 30px;
+}
+
+.login-card {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.form-grid.login-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.login-demo {
+    margin-top: 28px;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fafaff;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.login-demo h2 {
+    margin-bottom: 10px;
+    color: var(--ink);
+    font-size: 15px;
+}
+
+.login-demo ul {
+    margin: 0 0 10px;
+    padding-left: 20px;
+}
+
+.login-demo p {
+    margin: 6px 0 0;
 }
 
 .form-grid {
