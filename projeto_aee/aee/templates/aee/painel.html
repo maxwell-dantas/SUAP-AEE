@@ -1,0 +1,76 @@
+{% extends "aee/base.html" %}
+
+{% block title %}Painel da equipe | AEE{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> VISÃO GERAL</p>
+        <h1>Painel da equipe AEE</h1>
+        <p class="page-intro">Estudantes ativos com acompanhamentos pedagógicos registrados.</p>
+    </div>
+</section>
+
+<section class="dashboard-stat" aria-label="Resumo do painel">
+    <span class="dashboard-stat__label">Estudantes que precisam de atenção</span>
+    <strong class="dashboard-stat__value">{{ total_estudantes }}</strong>
+</section>
+
+<section class="content-card dashboard-card">
+    <div class="table-toolbar">
+        <div>
+            <h2>Acompanhamentos recentes</h2>
+            <p>O acompanhamento mais recente de cada estudante ativo.</p>
+        </div>
+        <span class="result-count">{{ total_estudantes }} estudante{{ total_estudantes|pluralize:"s" }}</span>
+    </div>
+
+    {% if estudantes %}
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Estudante</th>
+                    <th scope="col">Curso</th>
+                    <th scope="col">Data recente</th>
+                    <th scope="col">Orientação pedagógica</th>
+                    {% if is_equipe %}
+                        <th scope="col"><span class="visually-hidden">Ações</span></th>
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for estudante in estudantes %}
+                    {% with acompanhamento=estudante.acompanhamento_mais_recente.0 %}
+                    <tr>
+                        <td>
+                            <div class="student-cell">
+                                <span class="student-avatar" aria-hidden="true">{{ estudante.nome|first|upper }}</span>
+                                <span class="student-name">{{ estudante.nome }}</span>
+                            </div>
+                        </td>
+                        <td>{{ estudante.curso }}</td>
+                        <td class="muted-cell">{{ acompanhamento.data|date:"d/m/Y" }}</td>
+                        <td>{{ acompanhamento.orientacao_pedagogica|truncatewords:20 }}</td>
+                        {% if is_equipe %}
+                            <td class="actions-cell">
+                                <a class="text-action" href="{% url 'aee:acompanhamento_list' estudante.pk %}">
+                                    Ver histórico
+                                </a>
+                            </td>
+                        {% endif %}
+                    </tr>
+                    {% endwith %}
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">◎</span>
+        <h3>Nenhum acompanhamento pendente</h3>
+        <p>Não há estudantes ativos com acompanhamentos registrados.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

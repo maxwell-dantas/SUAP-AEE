@@ -647,6 +647,36 @@ tbody tr:hover {
     font-size: 12px;
 }
 
+.dashboard-stat {
+    display: flex;
+    width: fit-content;
+    min-width: 220px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 22px;
+    padding: 14px 18px;
+    border: 1px solid #e3e1ff;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #fff, #f8f7ff);
+}
+
+.dashboard-stat__label {
+    color: #55556b;
+    font-size: 12px;
+}
+
+.dashboard-stat__value {
+    color: #5046d8;
+    font-size: 24px;
+    font-weight: 680;
+    line-height: 1;
+}
+
+.dashboard-card .table-toolbar {
+    border-bottom: 1px solid var(--line);
+}
+
 .history-list {
     margin: 0;
     padding: 0;

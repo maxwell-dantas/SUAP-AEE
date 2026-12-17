@@ -19,6 +19,7 @@ from .views.acompanhamento_views import (
     AcompanhamentoListView,
     MeusEstudantesView,
 )
+from .views.painel_views import PainelView
 
 app_name = "aee"
 
@@ -64,4 +65,5 @@ urlpatterns = [
         AcompanhamentoCreateView.as_view(),
         name="acompanhamento_create",
     ),
+    path("painel/", PainelView.as_view(), name="painel"),
 ]
