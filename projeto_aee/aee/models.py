@@ -13,10 +13,22 @@ class Estudante(models.Model):
         DISLEXIA = "DISLEXIA", "Dislexia"
         DEFICIENCIA_VISUAL = "DEFICIENCIA_VISUAL", "Deficiência Visual"
 
+    class Curso(models.TextChoices):
+        ANALISE_DESENVOLVIMENTO_SISTEMAS = (
+            "Análise e Desenvolvimento de Sistemas",
+            "Análise e Desenvolvimento de Sistemas",
+        )
+        REDES_COMPUTADORES = "Redes de Computadores", "Redes de Computadores"
+        ADMINISTRACAO = "Administração", "Administração"
+        INFORMATICA_PARA_INTERNET = "Informática para Internet", "Informática para Internet"
+        MANUTENCAO_E_SUPORTE = "Manutenção e Suporte", "Manutenção e Suporte"
+        GESTAO_PUBLICA = "Gestão Pública", "Gestão Pública"
+        COMERCIO_EXTERIOR = "Comércio Exterior", "Comércio Exterior"
+
     matricula = models.CharField(max_length=14, unique=True)
     nome = models.CharField(max_length=255)
     data_nascimento = models.DateField()
-    curso = models.CharField(max_length=255)
+    curso = models.CharField(max_length=50, choices=Curso.choices)
     necessidade = models.JSONField(default=list)
     ativo = models.BooleanField(default=True)
     docentes = models.ManyToManyField(
