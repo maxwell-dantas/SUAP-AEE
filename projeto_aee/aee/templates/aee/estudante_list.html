@@ -1,0 +1,132 @@
+{% extends "aee/base.html" %}
+
+{% block title %}Estudantes | AEE{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> GESTÃO PEDAGÓGICA</p>
+        <h1>Estudantes</h1>
+        <p class="page-intro">Encontre e organize os estudantes acompanhados pela equipe AEE.</p>
+    </div>
+    <a class="button button--primary" href="{% url 'aee:estudante_create' %}">
+        <span aria-hidden="true">+</span> Cadastrar estudante
+    </a>
+</section>
+
+<section class="content-card">
+    <form class="filter-form" method="get">
+        <div class="filter-field filter-field--search">
+            <label for="busca">Buscar estudante</label>
+            <div class="input-with-icon">
+                <span aria-hidden="true">⌕</span>
+                <input id="busca" type="search" name="busca" value="{{ busca }}" placeholder="Nome ou matrícula">
+            </div>
+        </div>
+        <details class="filter-dropdown">
+            <summary class="filter-dropdown-trigger">
+                <span>Necessidades</span>
+                <span class="filter-dropdown-value">
+                    {% if necessidades_selecionadas %}
+                        {{ necessidades_selecionadas|length }} selecionada{{ necessidades_selecionadas|length|pluralize:"s" }}
+                    {% else %}
+                        Todas
+                    {% endif %}
+                </span>
+            </summary>
+            <div class="filter-dropdown-panel" role="group" aria-label="Selecionar necessidades">
+                {% for valor, descricao in necessidades %}
+                    <label class="filter-option">
+                        <input
+                            type="checkbox"
+                            name="necessidade"
+                            value="{{ valor }}"
+                            {% if valor in necessidades_selecionadas %}checked{% endif %}
+                        >
+                        <span>{{ descricao }}</span>
+                    </label>
+                {% endfor %}
+            </div>
+        </details>
+        <button class="button button--secondary" type="submit">Aplicar filtros</button>
+    </form>
+
+    <div class="table-toolbar">
+        <div>
+            <h2>Lista de estudantes</h2>
+            <p>Exibindo estudantes ativos</p>
+        </div>
+        <span class="result-count">{{ estudantes.paginator.count }} resultado{{ estudantes.paginator.count|pluralize:"s" }}</span>
+    </div>
+
+    {% if estudantes %}
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Estudante</th>
+                    <th scope="col">Matrícula</th>
+                    <th scope="col">Curso</th>
+                    <th scope="col">Necessidades</th>
+                    <th scope="col"><span class="visually-hidden">Ações</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for estudante in estudantes %}
+                <tr>
+                    <td>
+                        <div class="student-cell">
+                            <span class="student-avatar" aria-hidden="true">{{ estudante.nome|first|upper }}</span>
+                            <span class="student-name">{{ estudante.nome }}</span>
+                        </div>
+                    </td>
+                    <td class="muted-cell">{{ estudante.matricula }}</td>
+                    <td>{{ estudante.curso }}</td>
+                    <td>
+                        <div class="tag-list">
+                            {% for valor, descricao in necessidades %}
+                                {% if valor in estudante.necessidade %}
+                                    <span class="tag">{{ descricao }}</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </td>
+                    <td class="actions-cell">
+                        <a class="text-action" href="{% url 'aee:estudante_update' estudante.pk %}">Editar</a>
+                        <form method="post" action="{% url 'aee:estudante_inactivate' estudante.pk %}">
+                            {% csrf_token %}
+                            <button class="text-action text-action--danger" type="submit">Inativar</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% if estudantes.paginator.num_pages > 1 %}
+    <nav class="pagination" aria-label="Paginação">
+        <span class="pagination-summary">Página {{ estudantes.number }} de {{ estudantes.paginator.num_pages }}</span>
+        <div class="pagination-actions">
+            {% if estudantes.has_previous %}
+                <a class="button button--pagination" href="?pagina={{ estudantes.previous_page_number }}&amp;busca={{ busca|urlencode }}{% for valor in necessidades_selecionadas %}&amp;necessidade={{ valor|urlencode }}{% endfor %}">Anterior</a>
+            {% else %}
+                <span class="button button--pagination is-disabled">Anterior</span>
+            {% endif %}
+            {% if estudantes.has_next %}
+                <a class="button button--pagination" href="?pagina={{ estudantes.next_page_number }}&amp;busca={{ busca|urlencode }}{% for valor in necessidades_selecionadas %}&amp;necessidade={{ valor|urlencode }}{% endfor %}">Próxima</a>
+            {% else %}
+                <span class="button button--pagination is-disabled">Próxima</span>
+            {% endif %}
+        </div>
+    </nav>
+    {% endif %}
+    {% else %}
+    <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">◎</span>
+        <h3>Nenhum estudante encontrado</h3>
+        <p>Tente alterar os filtros ou cadastre um novo estudante.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

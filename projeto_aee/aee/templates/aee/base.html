@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>{% block title %}AEE | SUAP{% endblock %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="top-accent" aria-hidden="true"></div>
+    <header class="site-header">
+        <a class="brand" href="{% url 'aee:estudante_list' %}" aria-label="AEE, início">
+            <span class="brand-mark" aria-hidden="true">a</span>
+            <span>AEE<span class="brand-divider">/</span><span class="brand-subtitle">SUAP</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Navegação principal">
+            <a class="nav-link nav-link--active" href="{% url 'aee:estudante_list' %}">Estudantes</a>
+        </nav>
+        <span class="header-caption">Atendimento Educacional Especializado</span>
+    </header>
+    <main>
+        {% if messages %}
+            <div class="messages" role="status" aria-live="polite">
+                {% for message in messages %}
+                    <p class="message message--{{ message.tags }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="site-footer">
+        <span>SUAP <span aria-hidden="true">·</span> Atendimento Educacional Especializado</span>
+        <span>Um espaço para acompanhar cada trajetória.</span>
+    </footer>
+</body>
+</html>
