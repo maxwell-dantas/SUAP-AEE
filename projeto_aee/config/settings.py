@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -126,3 +127,14 @@ MAILERS = {
         "BACKEND": "django.core.mail.backends.console.EmailBackend",
     },
 }
+
+if "CODESPACE_NAME" in os.environ:
+    codespace_name = os.getenv("CODESPACE_NAME")
+    codespace_domain = os.getenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN")
+    if codespace_name and codespace_domain:
+        codespace_host = f"{codespace_name}-8000.{codespace_domain}"
+        ALLOWED_HOSTS = ["localhost", "127.0.0.1", codespace_host]
+        CSRF_TRUSTED_ORIGINS = [
+            f"https://{codespace_host}",
+            "https://localhost:8000",
+        ]

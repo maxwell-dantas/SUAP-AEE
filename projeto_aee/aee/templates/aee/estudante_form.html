@@ -1,0 +1,50 @@
+{% extends "aee/base.html" %}
+
+{% block title %}{{ titulo }} | AEE{% endblock %}
+
+{% block content %}
+<section class="page-heading page-heading--form">
+    <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> GESTÃO PEDAGÓGICA</p>
+        <h1>{{ titulo }}</h1>
+        <p class="page-intro">Preencha as informações para manter o cadastro do estudante atualizado.</p>
+    </div>
+    <a class="button button--secondary" href="{% url 'aee:estudante_list' %}">Voltar à lista</a>
+</section>
+
+<section class="content-card form-card">
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="form-errors" role="alert">
+                {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+        {% endif %}
+        <div class="form-grid">
+            {% for field in form %}
+                <div class="form-field{% if field.name == 'necessidade' %} form-field--wide form-field--choices{% endif %}{% if field.name == 'docentes' %} form-field--wide{% endif %}">
+                    {% if field.name == "necessidade" %}
+                        <fieldset class="choices-field">
+                            <legend>{{ field.label }}</legend>
+                            {{ field }}
+                        </fieldset>
+                    {% else %}
+                        {{ field.label_tag }}
+                        {{ field }}
+                    {% endif %}
+                    {% if field.help_text %}<p class="field-help">{{ field.help_text }}</p>{% endif %}
+                    {% if field.errors %}
+                        <ul class="field-errors" role="alert">
+                            {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-actions">
+            <a class="button button--secondary" href="{% url 'aee:estudante_list' %}">Cancelar</a>
+            <button class="button button--primary" type="submit">Salvar estudante</button>
+        </div>
+    </form>
+</section>
+{% endblock %}
