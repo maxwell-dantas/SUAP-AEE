@@ -1,0 +1,112 @@
+{% extends "aee/base.html" %}
+
+{% block title %}PEI de {{ pei.estudante.nome }} | AEE{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> PLANO EDUCACIONAL INDIVIDUALIZADO</p>
+        <h1>{{ pei.estudante.nome }}</h1>
+        <p class="page-intro">Período {{ pei.periodo }} · Versão {{ pei.versao }} · {{ pei.get_situacao_display }}</p>
+    </div>
+    <a class="button button--secondary" href="{% url 'aee:pei_list' %}">Voltar aos PEIs</a>
+</section>
+
+<section class="content-card form-card">
+    <dl class="pei-summary">
+        <div>
+            <dt>Estudante</dt>
+            <dd>{{ pei.estudante.nome }}</dd>
+        </div>
+        <div>
+            <dt>Período letivo</dt>
+            <dd>{{ pei.periodo }}</dd>
+        </div>
+        <div>
+            <dt>Situação</dt>
+            <dd>{{ pei.get_situacao_display }}</dd>
+        </div>
+        <div>
+            <dt>Responsável</dt>
+            <dd>{{ pei.autor.get_full_name|default:pei.autor.username }}</dd>
+        </div>
+    </dl>
+
+    <section class="pei-content">
+        <h2>Objetivos</h2>
+        <p>{{ pei.objetivos|linebreaksbr }}</p>
+    </section>
+    <section class="pei-content">
+        <h2>Adaptações previstas</h2>
+        <p>{{ pei.adaptacoes|linebreaksbr }}</p>
+    </section>
+
+    <div class="pei-actions">
+        {% if pode_editar %}
+            <a class="button button--secondary" href="{% url 'aee:pei_update' pei.pk %}">Editar rascunho</a>
+        {% endif %}
+        {% if pode_criar_versao %}
+            <form method="post" action="{% url 'aee:pei_new_version' pei.pk %}">
+                {% csrf_token %}
+                <button class="button button--secondary" type="submit">Nova versão</button>
+            </form>
+        {% endif %}
+    </div>
+
+    {% if transicao_form.fields.situacao_nova.choices or transicao_form.errors %}
+    <section class="pei-transition">
+        <h2>Atualizar situação</h2>
+        <form method="post" action="{% url 'aee:pei_transition' pei.pk %}">
+            {% csrf_token %}
+            {% if transicao_form.non_field_errors %}
+                <div class="form-errors" role="alert">
+                    {% for error in transicao_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+                </div>
+            {% endif %}
+            <div class="form-grid">
+                {% for field in transicao_form %}
+                    <div class="form-field{% if field.name == 'justificativa' %} form-field--wide{% endif %}">
+                        {{ field.label_tag }}
+                        {{ field }}
+                        {% if field.errors %}
+                            <ul class="field-errors" role="alert">
+                                {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                            </ul>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+            <div class="form-actions">
+                <button class="button button--primary" type="submit">Confirmar situação</button>
+            </div>
+        </form>
+    </section>
+    {% endif %}
+</section>
+
+<section class="content-card form-card pei-history">
+    <h2>Histórico de alterações</h2>
+    {% if historicos %}
+        <ol class="history-list">
+            {% for historico in historicos %}
+                <li>
+                    <div>
+                        <strong>{{ historico.get_situacao_anterior_display }}</strong>
+                        <span aria-hidden="true"> → </span>
+                        <strong>{{ historico.get_situacao_nova_display }}</strong>
+                        <p>
+                            {{ historico.usuario.get_full_name|default:historico.usuario.username }}
+                            · {{ historico.data_hora|date:"d/m/Y H:i" }}
+                        </p>
+                        {% if historico.justificativa %}
+                            <p>Justificativa: {{ historico.justificativa }}</p>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ol>
+    {% else %}
+        <p class="page-intro">Ainda não há alterações de situação registradas.</p>
+    {% endif %}
+</section>
+{% endblock %}

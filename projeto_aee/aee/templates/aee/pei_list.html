@@ -1,0 +1,57 @@
+{% extends "aee/base.html" %}
+
+{% block title %}PEIs | AEE{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> PLANOS EDUCACIONAIS</p>
+        <h1>Planos individuais</h1>
+        <p class="page-intro">Acompanhe a elaboração e a análise dos PEIs.</p>
+    </div>
+    {% if pode_criar %}
+        <a class="button button--primary" href="{% url 'aee:pei_create' %}">
+            <span aria-hidden="true">+</span> Criar PEI
+        </a>
+    {% endif %}
+</section>
+
+<section class="content-card">
+    {% if peis %}
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Estudante</th>
+                    <th scope="col">Período</th>
+                    <th scope="col">Versão</th>
+                    <th scope="col">Situação</th>
+                    <th scope="col">Autor</th>
+                    <th scope="col"><span class="visually-hidden">Ações</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pei in peis %}
+                <tr>
+                    <td>{{ pei.estudante.nome }}</td>
+                    <td>{{ pei.periodo }}</td>
+                    <td>v{{ pei.versao }}</td>
+                    <td>{{ pei.get_situacao_display }}</td>
+                    <td>{{ pei.autor.get_full_name|default:pei.autor.username }}</td>
+                    <td class="actions-cell">
+                        <a class="text-action" href="{% url 'aee:pei_detail' pei.pk %}">Abrir PEI</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">◎</span>
+        <h3>Nenhum PEI cadastrado</h3>
+        <p>Quando um PEI for criado, ele aparecerá nesta lista.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -107,8 +107,8 @@ class PEI(models.Model):
     class Meta:
         constraints = [
             models.UniqueConstraint(
-                fields=["estudante", "periodo"],
-                name="unique_pei_estudante_periodo",
+                fields=["estudante", "periodo", "versao"],
+                name="unique_pei_estudante_periodo_versao",
             )
         ]
 
@@ -120,12 +120,17 @@ class PEI(models.Model):
         duplicate = PEI.objects.filter(
             estudante_id=self.estudante_id,
             periodo=self.periodo,
+            versao=self.versao,
         )
         if self.pk:
             duplicate = duplicate.exclude(pk=self.pk)
         if duplicate.exists():
             raise ValidationError(
-                {"periodo": "Já existe um PEI para este estudante neste período."}
+                {
+                    "periodo": (
+                        "Já existe um PEI desta versão para este estudante neste período."
+                    )
+                }
             )
 
         if self.pk:

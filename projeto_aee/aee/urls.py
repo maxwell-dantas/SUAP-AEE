@@ -6,6 +6,14 @@ from .views.estudante_views import (
     EstudanteListView,
     EstudanteUpdateView,
 )
+from .views.pei_views import (
+    PEICreateView,
+    PEIDetailView,
+    PEIListView,
+    PEINewVersionView,
+    PEITransitionView,
+    PEIUpdateView,
+)
 
 app_name = "aee"
 
@@ -21,5 +29,19 @@ urlpatterns = [
         "estudantes/<int:pk>/inativar/",
         EstudanteInactivateView.as_view(),
         name="estudante_inactivate",
+    ),
+    path("peis/", PEIListView.as_view(), name="pei_list"),
+    path("peis/novo/", PEICreateView.as_view(), name="pei_create"),
+    path("peis/<int:pk>/", PEIDetailView.as_view(), name="pei_detail"),
+    path("peis/<int:pk>/editar/", PEIUpdateView.as_view(), name="pei_update"),
+    path(
+        "peis/<int:pk>/transicionar/",
+        PEITransitionView.as_view(),
+        name="pei_transition",
+    ),
+    path(
+        "peis/<int:pk>/nova-versao/",
+        PEINewVersionView.as_view(),
+        name="pei_new_version",
     ),
 ]
