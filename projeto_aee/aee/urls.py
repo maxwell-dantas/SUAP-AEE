@@ -1,3 +1,4 @@
+from django.contrib.auth.views import LogoutView
 from django.urls import path
 
 from .views.estudante_views import (
@@ -20,10 +21,17 @@ from .views.acompanhamento_views import (
     MeusEstudantesView,
 )
 from .views.painel_views import PainelView
+from .views.auth_views import AEELoginView
 
 app_name = "aee"
 
 urlpatterns = [
+    path("", AEELoginView.as_view(), name="login"),
+    path(
+        "logout/",
+        LogoutView.as_view(next_page="aee:login"),
+        name="logout",
+    ),
     path("estudantes/", EstudanteListView.as_view(), name="estudante_list"),
     path("estudantes/novo/", EstudanteCreateView.as_view(), name="estudante_create"),
     path(

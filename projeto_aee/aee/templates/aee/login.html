@@ -1,0 +1,59 @@
+{% extends "aee/base.html" %}
+
+{% block title %}Entrar | AEE{% endblock %}
+
+{% block content %}
+<section class="page-heading page-heading--form">
+    <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> ACESSO AO SISTEMA</p>
+        <h1>Entrar</h1>
+        <p class="page-intro">Use seu usuário e senha para acessar o módulo AEE.</p>
+    </div>
+</section>
+
+<section class="content-card form-card login-card">
+    <form method="post" novalidate data-ajax="off">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% if form.non_field_errors %}
+            <div class="form-errors" role="alert">
+                {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+        {% endif %}
+        <div class="form-grid login-form-grid">
+            <div class="form-field form-field--wide">
+                <label for="{{ form.username.id_for_label }}">Usuário</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <ul class="field-errors" role="alert">
+                        {% for error in form.username.errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+            <div class="form-field form-field--wide">
+                <label for="{{ form.password.id_for_label }}">Senha</label>
+                {{ form.password }}
+                {% if form.password.errors %}
+                    <ul class="field-errors" role="alert">
+                        {% for error in form.password.errors %}<li>{{ error }}</li>{% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </div>
+        <div class="form-actions">
+            <button class="button button--primary" type="submit">Entrar</button>
+        </div>
+    </form>
+
+    <aside class="login-demo" aria-label="Contas de demonstração">
+        <h2>Contas para teste</h2>
+        <ul>
+            <li><strong>aee1</strong> — equipe AEE</li>
+            <li><strong>coord1</strong> — coordenação</li>
+            <li><strong>prof1</strong> e <strong>prof2</strong> — docentes</li>
+        </ul>
+        <p>Senha para todas: <code>prova123</code>.</p>
+        <p>Se os usuários ainda não existirem, execute <code>python manage.py popular_dados</code>.</p>
+    </aside>
+</section>
+{% endblock %}

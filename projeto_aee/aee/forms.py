@@ -1,6 +1,15 @@
 from django import forms
+from django.contrib.auth.forms import AuthenticationForm
 
 from .models import Estudante
+
+
+class AEEAuthenticationForm(AuthenticationForm):
+    error_messages = {
+        **AuthenticationForm.error_messages,
+        "invalid_login": "Usuário ou senha inválidos.",
+        "inactive": "Esta conta está inativa.",
+    }
 
 
 class EstudanteForm(forms.ModelForm):
