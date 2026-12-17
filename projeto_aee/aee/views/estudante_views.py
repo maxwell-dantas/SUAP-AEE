@@ -1,5 +1,4 @@
 from django.contrib import messages
-from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, ListView, UpdateView, View
 from django.shortcuts import get_object_or_404, redirect
@@ -7,13 +6,11 @@ from django.shortcuts import get_object_or_404, redirect
 from ..forms import EstudanteForm
 from ..models import Estudante
 from ..services.estudante_service import EstudanteService
+from .mixins import GroupRequiredMixin
 
 
-class EquipeAEERequiredMixin(LoginRequiredMixin, UserPassesTestMixin):
-    raise_exception = True
-
-    def test_func(self):
-        return self.request.user.groups.filter(name="equipe_aee").exists()
+class EquipeAEERequiredMixin(GroupRequiredMixin):
+    allowed_groups = ("equipe_aee",)
 
 
 class EstudanteListView(EquipeAEERequiredMixin, ListView):
