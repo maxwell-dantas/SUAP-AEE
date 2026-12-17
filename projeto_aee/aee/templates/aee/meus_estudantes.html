@@ -1,0 +1,48 @@
+{% extends "aee/base.html" %}
+
+{% block title %}Estudantes acompanhados | AEE{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> ACOMPANHAMENTO PEDAGÓGICO</p>
+        <h1>Estudantes</h1>
+        <p class="page-intro">Consulte as orientações pedagógicas dos estudantes vinculados a você.</p>
+    </div>
+</section>
+
+<section class="content-card">
+    {% if estudantes %}
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Estudante</th>
+                    <th scope="col">Curso</th>
+                    <th scope="col"><span class="visually-hidden">Ações</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for estudante in estudantes %}
+                <tr>
+                    <td>{{ estudante.nome }}</td>
+                    <td>{{ estudante.curso }}</td>
+                    <td class="actions-cell">
+                        <a class="text-action" href="{% url 'aee:acompanhamento_list' estudante.pk %}">
+                            Ver acompanhamentos
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">◎</span>
+        <h3>Nenhum estudante vinculado</h3>
+        <p>Quando estudantes forem vinculados, eles aparecerão nesta lista.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

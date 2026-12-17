@@ -1,0 +1,44 @@
+{% extends "aee/base.html" %}
+
+{% block title %}Registrar acompanhamento | AEE{% endblock %}
+
+{% block content %}
+<section class="page-heading page-heading--form">
+    <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> ACOMPANHAMENTO PEDAGÓGICO</p>
+        <h1>Registrar acompanhamento</h1>
+        <p class="page-intro">Estudante: {{ estudante.nome }}</p>
+    </div>
+    <a class="button button--secondary" href="{% url 'aee:acompanhamento_list' estudante.pk %}">
+        Voltar aos acompanhamentos
+    </a>
+</section>
+
+<section class="content-card form-card">
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="form-errors" role="alert">
+                {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+            </div>
+        {% endif %}
+        <div class="form-grid">
+            {% for field in form %}
+                <div class="form-field form-field--wide">
+                    {{ field.label_tag }}
+                    {{ field }}
+                    {% if field.errors %}
+                        <ul class="field-errors" role="alert">
+                            {% for error in field.errors %}<li>{{ error }}</li>{% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="form-actions">
+            <a class="button button--secondary" href="{% url 'aee:acompanhamento_list' estudante.pk %}">Cancelar</a>
+            <button class="button button--primary" type="submit">Salvar acompanhamento</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "aee/base.html" %}
+
+{% block title %}Acompanhamentos de {{ estudante.nome }} | AEE{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> ACOMPANHAMENTO PEDAGÓGICO</p>
+        <h1>{{ estudante.nome }}</h1>
+        <p class="page-intro">{{ estudante.curso }} · Acompanhamentos do mais recente para o mais antigo.</p>
+    </div>
+    {% if not is_docente %}
+        <a class="button button--primary" href="{% url 'aee:acompanhamento_create' estudante.pk %}">
+            <span aria-hidden="true">+</span> Registrar acompanhamento
+        </a>
+    {% endif %}
+</section>
+
+<section class="content-card form-card">
+    {% if acompanhamentos %}
+        <ol class="history-list">
+            {% for acompanhamento in acompanhamentos %}
+                <li>
+                    <div>
+                        <strong>{{ acompanhamento.data|date:"d/m/Y" }}</strong>
+                        {% if not is_docente %}
+                            <span class="muted-cell">
+                                · Registrado por {{ acompanhamento.autor.get_full_name|default:acompanhamento.autor.username }}
+                            </span>
+                        {% endif %}
+                        <h2>Orientação pedagógica</h2>
+                        <p>{{ acompanhamento.orientacao_pedagogica|linebreaksbr }}</p>
+                        {% if not is_docente and acompanhamento.observacao_sigilosa %}
+                            <h2>Observação sigilosa</h2>
+                            <p>{{ acompanhamento.observacao_sigilosa|linebreaksbr }}</p>
+                        {% endif %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ol>
+    {% else %}
+        <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">◎</span>
+            <h3>Nenhum acompanhamento registrado</h3>
+            {% if is_docente %}
+                <p>A equipe AEE ainda não registrou orientações para este estudante.</p>
+            {% else %}
+                <p>Registre o primeiro acompanhamento para este estudante.</p>
+            {% endif %}
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
