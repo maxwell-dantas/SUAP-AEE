@@ -14,6 +14,11 @@ from .views.pei_views import (
     PEITransitionView,
     PEIUpdateView,
 )
+from .views.acompanhamento_views import (
+    AcompanhamentoCreateView,
+    AcompanhamentoListView,
+    MeusEstudantesView,
+)
 
 app_name = "aee"
 
@@ -43,5 +48,20 @@ urlpatterns = [
         "peis/<int:pk>/nova-versao/",
         PEINewVersionView.as_view(),
         name="pei_new_version",
+    ),
+    path(
+        "meus-estudantes/",
+        MeusEstudantesView.as_view(),
+        name="meus_estudantes",
+    ),
+    path(
+        "estudantes/<int:estudante_pk>/acompanhamentos/",
+        AcompanhamentoListView.as_view(),
+        name="acompanhamento_list",
+    ),
+    path(
+        "estudantes/<int:estudante_pk>/acompanhamentos/novo/",
+        AcompanhamentoCreateView.as_view(),
+        name="acompanhamento_create",
     ),
 ]
